@@ -32,6 +32,18 @@ describe("project collection loader", () => {
   });
 
   it("rads a project as UTF-8 and returns validated data", async () => {
-    readdirMock.mockResolvedValue;
+    readdirMock.mockResolvedValue([
+      { name: "example-project.md", isFile: () => true },
+    ]);
+    vi.mocked(readFile).mockResolvedValue(projectMarkdownFixture);
+
+    await expect(loadProjectsContent()).resolves.toEqual([
+      projectContentFixture,
+    ]);
+
+    expect(readFile).toHaveBeenCalledExactlyOnceWith(
+      join(process.cwd(), "content", "projects", "example-project.md"),
+      "utf8",
+    );
   });
 });
