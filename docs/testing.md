@@ -21,7 +21,7 @@ Use `cp .env.example .env.local` on macOS/Linux. Do not overwrite an existing lo
 
 Start the app with `pnpm dev`, then open [localhost:3000](http://localhost:3000). For a local production run, use `pnpm build` followed by `pnpm start`.
 
-`pnpm dev` and `pnpm build` run content validation before starting Next.js. Both require valid `content/site.yaml` and `content/profile.md`. Validation runs when the command starts. Rerun `pnpm content:validate` to check later content edits while the development server is running.
+`pnpm dev` and `pnpm build` run content validation before starting Next.js. Both require valid `content/site.yaml` and `content/profile.md` and an existing `content/projects` directory. Every project entry and the full collection must pass validation. An empty project directory is allowed. Validation runs when the command starts. Rerun `pnpm content:validate` to check later content edits while the development server is running.
 
 ## Commands
 
@@ -29,7 +29,7 @@ Start the app with `pnpm dev`, then open [localhost:3000](http://localhost:3000)
 | --- | --- |
 | `pnpm lint` | ESLint for application, configuration, validation scripts, and tests |
 | `pnpm typecheck` | Generate Next.js route types, then run strict TypeScript checks |
-| `pnpm content:validate` | Check local Markdown frontmatter/YAML syntax, then validate required site and profile files through their shared parsers and Zod schemas |
+| `pnpm content:validate` | Check local Markdown frontmatter and YAML syntax, then validate site and profile content, individual project files, and the project collection |
 | `pnpm test` | Run Vitest unit/component tests once |
 | `pnpm test:watch` | Run Vitest while editing |
 | `pnpm build` | Validate content and startup configuration, then build the production application |
@@ -47,8 +47,10 @@ Start the app with `pnpm dev`, then open [localhost:3000](http://localhost:3000)
 - `src/server/env/schema.test.ts` tests defaults, explicit production configuration, invalid URLs, and sanitized error output.
 - `scripts/validate-content.test.ts` uses temporary fixture directories to exercise recursive validation and malformed Markdown/YAML.
 - `src/server/content/profile.loader.test.ts` checks the profile file path, UTF-8 reading, returned data, and file-specific errors using a mocked file read and the real parser. It covers read failures, malformed or missing frontmatter, duplicate keys, missing required fields, and a rejection without an `Error` object. The server-only marker is mocked for Vitest.
-- `scripts/validate-content-contracts.test.ts` launches the real `tsx` contract command in temporary content directories. The success case checks both site and profile success messages and empty error output. Failure cases check exit code 1 and useful file-specific error messages.
+- `src/server/content/project.loader.test.ts` uses mocked filesystem reads and the real parser and schemas to check file selection, filename-derived slugs, display order, and file and collection failures.
+- `scripts/validate-content-contracts.test.ts` launches the real `tsx` contract command in temporary content directories. The success case checks site, profile, project file, and project collection messages and empty error output. Failure cases check exit code 1 and useful file or collection context.
 - Profile command failures cover a missing file, malformed YAML, missing frontmatter, duplicate keys, a missing introduction, a blank body, and an unexpected field. Each starts with valid site content and checks the site-success output so that the failure is attributable to profile validation.
+- Project command tests cover discovery of additional entries, mixed statuses, empty and missing directories, file selection, invalid frontmatter and filenames, and duplicate display orders across otherwise valid files.
 - The existing page and Base UI button tests verify basic rendering. The home browser test verifies a visible main landmark, the project heading, and page metadata.
 
 The validator's filesystem tests use Node; UI tests use jsdom. Later phases add reducer, geometry, routing, integration, and real-device coverage as their behavior is implemented. Do not replace meaningful invariant coverage with arbitrary project-wide percentages.

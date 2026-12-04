@@ -592,7 +592,9 @@ Separate pure parsing from file access. The shared Markdown parser separates pla
 
 `scripts/validate-content.mjs` walks `content/` recursively. It checks `.yaml`, `.yml`, and Markdown frontmatter, requires a mapping at the root of YAML/frontmatter, and rejects unsupported MDX and non-regular content entries. Plain YAML frontmatter uses opening and closing `---` delimiters. The syntax stage collects invalid files and exits with a nonzero status when any fail. Ordinary Markdown without frontmatter can pass this generic stage, while an individual content contract can require frontmatter.
 
-`scripts/validate-content-contracts.ts` runs the pure parsers through `tsx` outside Next.js. The command requires `content/site.yaml` and `content/profile.md`, validating site content first and profile content second. Its `validateContentFile` helper reads each file as UTF-8, calls its parser, prints a success message, and attaches the content label and file name to failures. Contract validation stops at the first failure. The outer `main().catch(...)` prints the error and sets exit code 1.
+`scripts/validate-content-contracts.ts` runs the pure parsers through `tsx` outside Next.js. It validates `content/site.yaml` first, then `content/profile.md`, then the project collection in `content/projects`. Its `validateContentFile` helper reads each file as UTF-8, calls its parser, prints a success message, and returns the validated data. File failures identify the file and the underlying reason.
+
+The project step checks regular `.md` files directly in `content/projects` in filename order. It derives each slug from the filename and applies the project collection schema after every entry passes its individual check. An empty directory is valid. A missing directory or a collection conflict fails with an error labeled `content/projects`. Contract validation stops at the first failure, and the command prints the error and sets exit code 1.
 
 `pnpm content:validate` runs the syntax stage followed by the contract stage. `pnpm dev` and `pnpm build` invoke this command before starting Next.js, so either stage can block startup or a build. Validation runs when the command starts. Rerun it to check content edits made while the development server is running. `pnpm check:all` and the CI content-validation job also invoke these checks.
 
@@ -607,6 +609,8 @@ Use Git and the Notion content tasks to establish which additional content contr
 - External integrations remain lazy and cannot block desktop display.
 
 `src/server/content/site.loader.ts` and `profile.loader.ts` are guarded by `import "server-only"`. They read their content files as UTF-8, use the corresponding pure parser, and return schema-inferred data. `loadProfileContent()` returns `ProfileContent` from `parseProfileMarkdown`. Read or validation failures include the affected file name and underlying reason. A rejection without an `Error` object uses `Unknown content error` as the fallback reason.
+
+`src/server/content/project.loader.ts` provides the server-only `loadProjectsContent()`. It reads regular project Markdown files from `content/projects`, validates the entries and the collection, and returns typed projects sorted by their numeric display `order`. File and collection errors include the relevant content path.
 
 Loader tests can mock file reads and the `server-only` marker while exercising the real parsers. Next.js enforces the server-only import boundary in the application build. Regression tests preserve Markdown indentation and cover invalid file content. Command tests use isolated temporary files and exercise the real command's output and exit status.
 
