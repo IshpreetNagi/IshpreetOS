@@ -33,24 +33,38 @@ async function validateContentFile<T>(
 
 async function validateProjectCollection() {
   const directory = join(process.cwd(), "content", "projects");
-  const entries = await readdir(directory, { withFileTypes: true });
 
-  const projectFiles = entries
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
-    .sort((a, b) => a.name.localeCompare(b.name));
+  try {
+    const entries = await readdir(directory, { withFileTypes: true });
 
-  const projects: ProjectContent[] = [];
+    const projectFiles = entries
+      .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
+      .sort((a, b) => a.name.localeCompare(b.name));
 
-  for (const file of projectFiles) {
-    const slug = file.name.slice(0, -3);
+    const projects: ProjectContent[] = [];
 
-    const project = await validateContentFile(
-      `projects/${file.name}`,
-      "Project",
-      (source) => parseProjectMarkdown(source, slug),
+    for (const file of projectFiles) {
+      const slug = file.name.slice(0, -3);
+
+      const project = await validateContentFile(
+        `projects/${file.name}`,
+        "Project",
+        (source) => parseProjectMarkdown(source, slug),
+      );
+
+      projects.push(project);
+    }
+
+    projectCollectionSchema.parse(projects);
+
+    console.log("Project collection schema valid: content/projects");
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Unknown content error";
+
+    throw new Error(
+      `Project collection validation failed for content/projects: ${message}`,
     );
-
-    projects.push(project);
   }
 }
 
