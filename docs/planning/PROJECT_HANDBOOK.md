@@ -2,15 +2,15 @@
 
 > Product, design, engineering, and implementation playbook for IshpreetOS.
 
-| Field | Value |
-| --- | --- |
-| Owner | Ishpreet Singh |
-| Planning baseline | October 16, 2026 |
-| Primary release | v1.0 |
-| Deferred release | v1.1 |
-| Repository | IshpreetOS Next.js application |
+| Field             | Value                                           |
+| ----------------- | ----------------------------------------------- |
+| Owner             | Ishpreet Singh                                  |
+| Planning baseline | October 16, 2026                                |
+| Primary release   | v1.0                                            |
+| Deferred release  | v1.1                                            |
+| Repository        | IshpreetOS Next.js application                  |
 | Execution tracker | IshpreetOS Notion board, ordered by Build Order |
-| Status | Approved for implementation |
+| Status            | Approved for implementation                     |
 
 This handbook is the authoritative planning baseline for IshpreetOS. It translates the project-planning conversation into product rules, interaction invariants, design direction, technical architecture, implementation order, and release criteria. It is written for Ishpreet, collaborators, and future AI agents who need to understand the project before changing it.
 
@@ -32,13 +32,13 @@ The designed PDF edition is available at [IshpreetOS Project Handbook](PROJECT_H
 
 ### Decision vocabulary
 
-| Label | Meaning |
-| --- | --- |
-| **Locked** | Approved behavior. Implement it unless Ishpreet explicitly changes the decision. |
-| **Prototype** | The direction is approved, but the library or detailed interaction must pass a focused experiment. |
-| **Validate** | The principle is approved; exact values require real-device or content testing. |
-| **Deferred** | Intentionally excluded from v1. Do not add its packages or scaffolding. |
-| **Out of scope** | Not planned. Do not infer it from the operating-system metaphor. |
+| Label            | Meaning                                                                                            |
+| ---------------- | -------------------------------------------------------------------------------------------------- |
+| **Locked**       | Approved behavior. Implement it unless Ishpreet explicitly changes the decision.                   |
+| **Prototype**    | The direction is approved, but the library or detailed interaction must pass a focused experiment. |
+| **Validate**     | The principle is approved; exact values require real-device or content testing.                    |
+| **Deferred**     | Intentionally excluded from v1. Do not add its packages or scaffolding.                            |
+| **Out of scope** | Not planned. Do not infer it from the operating-system metaphor.                                   |
 
 ## Table of contents
 
@@ -172,13 +172,13 @@ No Spotify, weather, or terminal-Easter-egg package, credential, or implementati
 
 ### Core applications
 
-| Application | Route | Purpose | Primary content |
-| --- | --- | --- | --- |
-| About | `/about` | Personal introduction and visitor connection | Biography, reactive heading, social links, resume, watchlist, recommendation form |
-| Projects | `/projects` | Portfolio work | Project cards, status, screenshots, technologies, GitHub, optional live site |
-| Experience | `/experience` | Professional history | Timeline entries with role, employer, dates, location, responsibilities, technologies |
-| Settings | `/settings` | Local appearance and system preferences | Wallpaper, accent, clock/date, motion, resets, privacy, credits |
-| Privacy | `/privacy` | Direct route into Settings privacy content | Analytics, recommendation processing, service providers, no advertising tracking |
+| Application | Route         | Purpose                                      | Primary content                                                                       |
+| ----------- | ------------- | -------------------------------------------- | ------------------------------------------------------------------------------------- |
+| About       | `/about`      | Personal introduction and visitor connection | Biography, reactive heading, social links, resume, watchlist, recommendation form     |
+| Projects    | `/projects`   | Portfolio work                               | Project cards, status, screenshots, technologies, GitHub, optional live site          |
+| Experience  | `/experience` | Professional history                         | Timeline entries with role, employer, dates, location, responsibilities, technologies |
+| Settings    | `/settings`   | Local appearance and system preferences      | Wallpaper, accent, clock/date, motion, resets, privacy, credits                       |
+| Privacy     | `/privacy`    | Direct route into Settings privacy content   | Analytics, recommendation processing, service providers, no advertising tracking      |
 
 ### Application instance rule
 
@@ -201,12 +201,12 @@ About is one continuous scrolling page. It does not use tabs or carousels. Proje
 
 Interaction capability is based on usable desktop space, orientation, viewport height, and pointer capability—not marketing labels for hardware. A large foldable may behave like a tablet; a short coarse-pointer landscape layout remains mobile even if its width is large.
 
-| Mode | Initial heuristic | Visible windows | Move | Resize | Controls |
-| --- | --- | ---: | --- | --- | --- |
-| Mobile | Under roughly 640px, or short coarse-pointer landscape | One | No | No | Minimize and close |
-| Narrow tablet | Roughly 640–899px without enough usable area | One | No | No | Minimize and close |
-| Spacious tablet | Roughly 900px and enough usable height, usually touch | Multiple | Yes | No | Minimize, maximize/restore, close |
-| Desktop | Roughly 1100px plus fine pointer and sufficient height | Multiple | Yes | Yes | Minimize, maximize/restore, close |
+| Mode            | Initial heuristic                                      | Visible windows | Move | Resize | Controls                          |
+| --------------- | ------------------------------------------------------ | --------------: | ---- | ------ | --------------------------------- |
+| Mobile          | Under roughly 640px, or short coarse-pointer landscape |             One | No   | No     | Minimize and close                |
+| Narrow tablet   | Roughly 640–899px without enough usable area           |             One | No   | No     | Minimize and close                |
+| Spacious tablet | Roughly 900px and enough usable height, usually touch  |        Multiple | Yes  | No     | Minimize, maximize/restore, close |
+| Desktop         | Roughly 1100px plus fine pointer and sufficient height |        Multiple | Yes  | Yes    | Minimize, maximize/restore, close |
 
 These numeric breakpoints are starting heuristics, not sacred constants. Final thresholds must be tested against usable area, actual window proportions, taskbar height, the iPhone 15 Pro, the iPad Air, foldable emulation, and resized desktop browsers.
 
@@ -276,11 +276,11 @@ During live drag or resize, temporary geometry belongs to the interaction layer.
 
 ### Window controls
 
-| Control | Colour | Behavior |
-| --- | --- | --- |
-| Maximize/restore | Green | Toggle between usable-desktop maximum and remembered normal geometry where the mode permits it |
-| Minimize | Yellow | Hide the application while preserving mounted state and taskbar presence |
-| Close | Red | Close immediately, remove from taskbar, unmount content, and destroy transient state |
+| Control          | Colour | Behavior                                                                                       |
+| ---------------- | ------ | ---------------------------------------------------------------------------------------------- |
+| Maximize/restore | Green  | Toggle between usable-desktop maximum and remembered normal geometry where the mode permits it |
+| Minimize         | Yellow | Hide the application while preserving mounted state and taskbar presence                       |
+| Close            | Red    | Close immediately, remove from taskbar, unmount content, and destroy transient state           |
 
 The order is green, yellow, red from left to right on the right side of the title bar. Closing is intentionally immediate. There is no unsaved-form warning; accidental closure is accepted behavior.
 
@@ -295,30 +295,30 @@ The order is green, yellow, red from left to right on the right side of the titl
 
 ### State ownership
 
-| State | Owner | Persistence |
-| --- | --- | --- |
-| Open/minimized/maximized status | Desktop session reducer | Current browser session only |
-| Taskbar order | Desktop session reducer | Current browser session only |
-| Stacking order | Desktop session reducer | Current browser session only |
-| Mode-specific geometry | Desktop session reducer | Current browser session only |
-| Live drag/resize geometry | `WindowInteractionLayer` | Only during interaction |
-| Application form/scroll/component state | Mounted application component | Until close or refresh |
-| Wallpaper, accent, clock/date, motion | Preferences provider | Local storage for that browser |
-| Onboarding completion | Preferences/onboarding store | Local storage for that browser |
-| Route | Next.js and routing coordinator | Browser history |
+| State                                   | Owner                           | Persistence                    |
+| --------------------------------------- | ------------------------------- | ------------------------------ |
+| Open/minimized/maximized status         | Desktop session reducer         | Current browser session only   |
+| Taskbar order                           | Desktop session reducer         | Current browser session only   |
+| Stacking order                          | Desktop session reducer         | Current browser session only   |
+| Mode-specific geometry                  | Desktop session reducer         | Current browser session only   |
+| Live drag/resize geometry               | `WindowInteractionLayer`        | Only during interaction        |
+| Application form/scroll/component state | Mounted application component   | Until close or refresh         |
+| Wallpaper, accent, clock/date, motion   | Preferences provider            | Local storage for that browser |
+| Onboarding completion                   | Preferences/onboarding store    | Local storage for that browser |
+| Route                                   | Next.js and routing coordinator | Browser history                |
 
 ### Lifecycle rules
 
-| Event | Application state | Component state | Taskbar |
-| --- | --- | --- | --- |
-| Open closed app | Open and focused | Newly mounted | Append to right |
-| Activate open app | Restore if needed and focus | Preserved | No reorder |
-| Minimize | Open and minimized | Mounted and preserved | Remains |
-| Mobile switch | Previous hidden; selected visible | Both preserved | No reorder |
-| Show Desktop | All open apps minimized | Preserved | No reorder |
-| Close | Removed | Unmounted and destroyed | Removed |
-| Close then reopen | New open session | Fresh state | Append to right |
-| Refresh | All apps closed | Destroyed | Cleared |
+| Event             | Application state                 | Component state         | Taskbar         |
+| ----------------- | --------------------------------- | ----------------------- | --------------- |
+| Open closed app   | Open and focused                  | Newly mounted           | Append to right |
+| Activate open app | Restore if needed and focus       | Preserved               | No reorder      |
+| Minimize          | Open and minimized                | Mounted and preserved   | Remains         |
+| Mobile switch     | Previous hidden; selected visible | Both preserved          | No reorder      |
+| Show Desktop      | All open apps minimized           | Preserved               | No reorder      |
+| Close             | Removed                           | Unmounted and destroyed | Removed         |
+| Close then reopen | New open session                  | Fresh state             | Append to right |
+| Refresh           | All apps closed                   | Destroyed               | Cleared         |
 
 ### Reducer and commands
 
@@ -383,16 +383,16 @@ The visual language is visibly retro and OS-inspired, but the content interiors 
 
 ### Colour system
 
-| Role | Decision |
-| --- | --- |
-| Application surface | Warm off-white cream; never pure white |
-| Body text | Pure black for strong readability |
-| Default accent | XP-inspired blue |
-| Approved accents | Blue, green, purple, orange, and pink |
-| Destructive/control red | Reserved for close, errors, and fixed status semantics |
+| Role                    | Decision                                                |
+| ----------------------- | ------------------------------------------------------- |
+| Application surface     | Warm off-white cream; never pure white                  |
+| Body text               | Pure black for strong readability                       |
+| Default accent          | XP-inspired blue                                        |
+| Approved accents        | Blue, green, purple, orange, and pink                   |
+| Destructive/control red | Reserved for close, errors, and fixed status semantics  |
 | Alternative warm signal | Pink may replace red when a decorative accent is needed |
-| Inactive treatment | Subtle gray veil, softened border, and muted shadow |
-| Active treatment | Accent border, stronger shadow, and no gray veil |
+| Inactive treatment      | Subtle gray veil, softened border, and muted shadow     |
+| Active treatment        | Accent border, stronger shadow, and no gray veil        |
 
 Exact colour values require prototype testing for contrast across wallpapers. Visitors choose only from pre-approved accents so the site cannot be configured into an unreadable state.
 
@@ -509,14 +509,14 @@ content/
 
 ### Content ownership
 
-| Source | Owns |
-| --- | --- |
-| `site.yaml` | Site title, description, public location, email, social links, resume URL, and default SEO fields |
-| `profile.md` | Biography heading, short introduction, and long-form personal content |
-| `experience/*.md` | One validated professional position per file |
-| `projects/*.md` | One validated project per file |
-| `credits.yaml` | Asset name, creator, source, licence, usage, and required attribution |
-| Notion data source | Watchlist title, media type, and status only |
+| Source             | Owns                                                                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------- |
+| `site.yaml`        | Site title, description, public location, email, social links, resume URL, and default SEO fields |
+| `profile.md`       | Biography heading, short introduction, and long-form personal content                             |
+| `experience/*.md`  | One validated professional position per file                                                      |
+| `projects/*.md`    | One validated project per file                                                                    |
+| `credits.yaml`     | Asset name, creator, source, licence, usage, and required attribution                             |
+| Notion data source | Watchlist title, media type, and status only                                                      |
 
 ### Shared content-contract rules
 
@@ -545,18 +545,18 @@ Each social link is a strict object containing a non-blank `label` and an HTTP/H
 
 ### Project content contract
 
-| Field | Rule |
-| --- | --- |
-| `name`, `description` | Required non-blank text |
-| `status` | `completed` or `in-progress` |
-| `completionDate` | Required valid `YYYY-MM` for completed projects and omitted for in-progress projects |
-| `technologies` | Array following the shared technology-label rules |
-| `githubUrl` | Required HTTP/HTTPS URL |
-| `liveUrl` | Optional HTTP/HTTPS URL |
-| `screenshot` | Required strict object with local `src` and non-blank `alt` |
-| `order` | Required non-negative integer |
-| `slug` | Derived from the filename |
-| `body` | Additional Markdown notes, which may be empty and preserve whitespace |
+| Field                 | Rule                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------ |
+| `name`, `description` | Required non-blank text                                                              |
+| `status`              | `completed` or `in-progress`                                                         |
+| `completionDate`      | Required valid `YYYY-MM` for completed projects and omitted for in-progress projects |
+| `technologies`        | Array following the shared technology-label rules                                    |
+| `githubUrl`           | Required HTTP/HTTPS URL                                                              |
+| `liveUrl`             | Optional HTTP/HTTPS URL                                                              |
+| `screenshot`          | Required strict object with local `src` and non-blank `alt`                          |
+| `order`               | Required non-negative integer                                                        |
+| `slug`                | Derived from the filename                                                            |
+| `body`                | Additional Markdown notes, which may be empty and preserve whitespace                |
 
 Screenshot paths stay under `/images/projects/`. Reject traversal segments, empty path segments, encoded paths, backslashes, control characters, queries, fragments, and unsupported image extensions. Supported extensions are AVIF, GIF, JPG/JPEG, PNG, SVG, and WebP. Schema validation checks the path and alternative text. Asset selection and file-existence checks are separate responsibilities.
 
@@ -564,15 +564,15 @@ Project collections reject duplicate slugs and duplicate display orders. Collect
 
 ### Experience content contract
 
-| Field | Rule |
-| --- | --- |
-| `company`, `role`, `location` | Required non-blank text |
-| `startDate` | Required valid `YYYY-MM` |
-| `currentPosition` | Required boolean |
-| `endDate` | `null` for a current position, otherwise a valid `YYYY-MM` on or after the start month |
-| `technologies` | Array following the shared technology-label rules |
-| `slug` | Derived from the filename |
-| `body` | Required non-blank Markdown containing responsibilities |
+| Field                         | Rule                                                                                   |
+| ----------------------------- | -------------------------------------------------------------------------------------- |
+| `company`, `role`, `location` | Required non-blank text                                                                |
+| `startDate`                   | Required valid `YYYY-MM`                                                               |
+| `currentPosition`             | Required boolean                                                                       |
+| `endDate`                     | `null` for a current position, otherwise a valid `YYYY-MM` on or after the start month |
+| `technologies`                | Array following the shared technology-label rules                                      |
+| `slug`                        | Derived from the filename                                                              |
+| `body`                        | Required non-blank Markdown containing responsibilities                                |
 
 `currentPosition: true` requires `endDate: null`. The display layer formats the date range as start month to Present. The word Present is generated for display. `currentPosition: false` requires an end month.
 
@@ -635,12 +635,12 @@ Server integrations are organized by capability, not provider. The rest of Ishpr
 
 ### Recommendation email — v1
 
-| Field | Requirement |
-| --- | --- |
-| Name | Optional |
-| Email | Optional |
+| Field      | Requirement                               |
+| ---------- | ----------------------------------------- |
+| Name       | Optional                                  |
+| Email      | Optional                                  |
 | Media type | Required: movie, television show, or book |
-| Media name | Required |
+| Media name | Required                                  |
 
 - Use a Next.js Server Action and typed action result.
 - Validate with Zod on the server.
@@ -670,12 +670,12 @@ Server integrations are organized by capability, not provider. The rest of Ishpr
 
 ### Caching
 
-| Resource | Server cache | Client behavior |
-| --- | --- | --- |
-| Notion watchlist | 6 hours | No recurring client polling |
-| Toronto weather | 1 hour | Check when the relevant widget opens and occasionally while visible |
-| Spotify playback | Approximately 15–30 seconds | Poll the IshpreetOS route every 30–60 seconds only while visible |
-| Spotify recent history | Several minutes | Refresh on open or focus |
+| Resource               | Server cache                | Client behavior                                                     |
+| ---------------------- | --------------------------- | ------------------------------------------------------------------- |
+| Notion watchlist       | 6 hours                     | No recurring client polling                                         |
+| Toronto weather        | 1 hour                      | Check when the relevant widget opens and occasionally while visible |
+| Spotify playback       | Approximately 15–30 seconds | Poll the IshpreetOS route every 30–60 seconds only while visible    |
+| Spotify recent history | Several minutes             | Refresh on open or focus                                            |
 
 Next.js server caching plus small purpose-built hooks is sufficient. Do not add SWR or TanStack Query unless later requirements introduce many live resources, mutations, optimistic updates, authentication, or offline behavior.
 
@@ -751,33 +751,33 @@ A comprehensive accessibility programme is deferred, but basic quality is not op
 
 ### Existing foundation
 
-| Area | Choice |
-| --- | --- |
-| Framework | Next.js 16 App Router |
-| UI runtime | React 19 |
-| Language | TypeScript in strict mode |
-| Styling | Tailwind CSS 4, CSS variables, narrow CSS Modules |
-| Primitives | shadcn/Base UI |
-| Internal icons | Lucide |
-| Unit/component tests | Vitest and Testing Library |
-| End-to-end tests | Playwright |
-| Hosting | Vercel |
-| Package manager | pnpm |
+| Area                 | Choice                                            |
+| -------------------- | ------------------------------------------------- |
+| Framework            | Next.js 16 App Router                             |
+| UI runtime           | React 19                                          |
+| Language             | TypeScript in strict mode                         |
+| Styling              | Tailwind CSS 4, CSS variables, narrow CSS Modules |
+| Primitives           | shadcn/Base UI                                    |
+| Internal icons       | Lucide                                            |
+| Unit/component tests | Vitest and Testing Library                        |
+| End-to-end tests     | Playwright                                        |
+| Hosting              | Vercel                                            |
+| Package manager      | pnpm                                              |
 
 ### Approved additions
 
-| Dependency | When | Purpose |
-| --- | --- | --- |
-| `zod` | Foundation | Runtime schemas and inferred types |
-| `gray-matter` | Content foundation | Markdown frontmatter |
-| `react-markdown` | Content foundation | Safe Markdown rendering |
-| `remark-gfm` | Content foundation | Tables and task lists |
-| `yaml` | Content foundation | `site.yaml` and `credits.yaml` |
-| `react-rnd` | Only after prototype passes | Desktop drag/resize base behind `WindowInteractionLayer` |
-| Motion | After stable window behavior | Window lifecycle and layout transitions |
-| Resend | Integration phase | Recommendation email delivery |
-| Upstash rate limit/Redis | Integration phase | Shared serverless rate limiting |
-| Provider-specific Notion support | Integration phase | Read-only watchlist adapter; prefer a minimal surface |
+| Dependency                       | When                         | Purpose                                                  |
+| -------------------------------- | ---------------------------- | -------------------------------------------------------- |
+| `zod`                            | Foundation                   | Runtime schemas and inferred types                       |
+| `gray-matter`                    | Content foundation           | Markdown frontmatter                                     |
+| `react-markdown`                 | Content foundation           | Safe Markdown rendering                                  |
+| `remark-gfm`                     | Content foundation           | Tables and task lists                                    |
+| `yaml`                           | Content foundation           | `site.yaml` and `credits.yaml`                           |
+| `react-rnd`                      | Only after prototype passes  | Desktop drag/resize base behind `WindowInteractionLayer` |
+| Motion                           | After stable window behavior | Window lifecycle and layout transitions                  |
+| Resend                           | Integration phase            | Recommendation email delivery                            |
+| Upstash rate limit/Redis         | Integration phase            | Shared serverless rate limiting                          |
+| Provider-specific Notion support | Integration phase            | Read-only watchlist adapter; prefer a minimal surface    |
 
 ### Dependency rules
 
@@ -887,19 +887,19 @@ Introduce directories with their first real files. Create OS modules, applicatio
 
 ### Foundation implementation entry points
 
-| Entry point | Responsibility |
-| --- | --- |
-| `src/app/page.tsx` | Construction-page entry point that loads its title and description from validated site content |
-| `src/app/layout.tsx` | Root layout and initial metadata using validated server configuration |
-| `src/os/app-registry` | Static application IDs, metadata, route lookup, Privacy alias targets, and a separate dynamic component-loader map |
-| `src/apps` | About, Projects, Experience, and Settings components, starting with placeholders during the foundation phases |
-| `src/server/content` | Site, profile, project, and experience schemas/parsers, the shared Markdown parser, and local-content loaders |
-| `src/server/env/schema.ts` | Pure environment parser that can run in tests and configuration |
-| `src/server/env/index.ts` | Guarded server configuration entry point used by application code |
-| `next.config.ts` | Early environment validation for startup, route type generation, and production builds |
-| `scripts/validate-content.mjs` | Recursive content-syntax validation |
-| `scripts/validate-content-contracts.ts` | Content-file validation through shared pure parsers |
-| `src/styles` | Design tokens, document defaults, and font-role fallbacks |
+| Entry point                             | Responsibility                                                                                                     |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `src/app/page.tsx`                      | Construction-page entry point that loads its title and description from validated site content                     |
+| `src/app/layout.tsx`                    | Root layout and initial metadata using validated server configuration                                              |
+| `src/os/app-registry`                   | Static application IDs, metadata, route lookup, Privacy alias targets, and a separate dynamic component-loader map |
+| `src/apps`                              | About, Projects, Experience, and Settings components, starting with placeholders during the foundation phases      |
+| `src/server/content`                    | Site, profile, project, and experience schemas/parsers, the shared Markdown parser, and local-content loaders      |
+| `src/server/env/schema.ts`              | Pure environment parser that can run in tests and configuration                                                    |
+| `src/server/env/index.ts`               | Guarded server configuration entry point used by application code                                                  |
+| `next.config.ts`                        | Early environment validation for startup, route type generation, and production builds                             |
+| `scripts/validate-content.mjs`          | Recursive content-syntax validation                                                                                |
+| `scripts/validate-content-contracts.ts` | Content-file validation through shared pure parsers                                                                |
+| `src/styles`                            | Design tokens, document defaults, and font-role fallbacks                                                          |
 
 The registry defines the four core application IDs and resolves `/privacy` to the Settings privacy target. Its lookup and component-map contracts support the later Next.js route and desktop-navigation implementations.
 
@@ -1019,19 +1019,19 @@ Do not chase an arbitrary whole-project percentage. Require complete branch cove
 
 ## 18. Implementation sequence
 
-| Phase | Name | Outcome |
-| ---: | --- | --- |
-| 0 | Guardrails | Repository architecture, documentation, CI, environment validation, starter cleanup, and initial content dependencies |
-| 1 | Contracts | Application registry, loader map, Zod schemas, Markdown/YAML loaders, environment contracts, and representative fixtures |
-| 2 | OS Core | Pure reducer, commands, selectors, taskbar/stack rules, geometry, cascade, bounds, and mode transitions |
-| 3 | Desktop Shell | Client measurement, responsive controller, providers, persistence, fonts/tokens, wallpaper, icon grid, taskbar, and placeholder windows |
-| 4 | Routing and Onboarding | Dynamic application route, metadata, history coordination, direct links, Home behavior, boot, welcome, and 404 recovery |
-| 5 | Window Interaction | `react-rnd` spike, `WindowInteractionLayer`, desktop drag/resize, tablet touch drag, bounds, and real-device validation |
-| 6 | Visual System | Final window treatments, typography, accents, focus veil, wallpaper selection, Motion, and reduced-motion behavior |
-| 7 | Applications | About first, then Projects, Experience, and Settings/Privacy; external integration areas remain placeholders |
-| 8 | Integrations | Notion watchlist plus protected Turnstile/Upstash/Resend recommendation delivery |
-| 9 | Shipping Surface | SEO, social previews, analytics, recovery, licences, privacy, CSP, and security headers |
-| 10 | Release | Cross-device QA, browser matrix, performance, bundle audit, dependency cleanup, production deployment, and smoke test |
+| Phase | Name                   | Outcome                                                                                                                                 |
+| ----: | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+|     0 | Guardrails             | Repository architecture, documentation, CI, environment validation, starter cleanup, and initial content dependencies                   |
+|     1 | Contracts              | Application registry, loader map, Zod schemas, Markdown/YAML loaders, environment contracts, and representative fixtures                |
+|     2 | OS Core                | Pure reducer, commands, selectors, taskbar/stack rules, geometry, cascade, bounds, and mode transitions                                 |
+|     3 | Desktop Shell          | Client measurement, responsive controller, providers, persistence, fonts/tokens, wallpaper, icon grid, taskbar, and placeholder windows |
+|     4 | Routing and Onboarding | Dynamic application route, metadata, history coordination, direct links, Home behavior, boot, welcome, and 404 recovery                 |
+|     5 | Window Interaction     | `react-rnd` spike, `WindowInteractionLayer`, desktop drag/resize, tablet touch drag, bounds, and real-device validation                 |
+|     6 | Visual System          | Final window treatments, typography, accents, focus veil, wallpaper selection, Motion, and reduced-motion behavior                      |
+|     7 | Applications           | About first, then Projects, Experience, and Settings/Privacy; external integration areas remain placeholders                            |
+|     8 | Integrations           | Notion watchlist plus protected Turnstile/Upstash/Resend recommendation delivery                                                        |
+|     9 | Shipping Surface       | SEO, social previews, analytics, recovery, licences, privacy, CSP, and security headers                                                 |
+|    10 | Release                | Cross-device QA, browser matrix, performance, bundle audit, dependency cleanup, production deployment, and smoke test                   |
 
 ### Application order
 
@@ -1056,11 +1056,11 @@ There is no fixed launch date. A realistic timeline will be estimated only after
 
 ### Learning-first ownership
 
-| Owner | Primary work |
-| --- | --- |
-| Ishpreet leads | Portfolio content, application interiors, project cards, experience timeline, settings controls, visual styling, straightforward component tests, and later Zod schemas with guidance |
-| Build together | Registry, content loaders, reducer, actions, responsive controller, preferences, routing behavior, lifecycle, and Playwright journeys |
-| AI drafts implementation under Ishpreet's direction and review | Geometry edge cases, `WindowInteractionLayer`, route synchronization, server-only integration boundaries, protected email flow, CI, and production hardening |
+| Owner                                                          | Primary work                                                                                                                                                                          |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ishpreet leads                                                 | Portfolio content, application interiors, project cards, experience timeline, settings controls, visual styling, straightforward component tests, and later Zod schemas with guidance |
+| Build together                                                 | Registry, content loaders, reducer, actions, responsive controller, preferences, routing behavior, lifecycle, and Playwright journeys                                                 |
+| AI drafts implementation under Ishpreet's direction and review | Geometry edge cases, `WindowInteractionLayer`, route synchronization, server-only integration boundaries, protected email flow, CI, and production hardening                          |
 
 This table describes planned implementation assistance. Ishpreet writes code, directs delegated work, reviews and verifies AI-generated changes, and retains technical decisions and merge approval. The division of coding work can change as the project develops.
 
@@ -1136,19 +1136,19 @@ This table describes planned implementation assistance. Ishpreet writes code, di
 
 ## 22. Prototype and validation register
 
-| Item | Approved direction | What remains to validate |
-| --- | --- | --- |
-| Responsive thresholds | Four capability-based modes | Exact width/height and pointer thresholds on target devices |
-| Default window size | Shared percentage-based geometry | Exact proportions and cascade offsets in prototypes |
-| `react-rnd` | Preferred interaction base behind wrapper | Touch, bounds, mode transitions, performance, and controlled-state behavior |
-| Motion | Add after stable behavior | Exact duration/easing and whether every planned transition earns its cost |
-| Serif font | Open-source Times-like local font | Exact family after visual and readability comparison |
-| Pixel font | Readable local pixel-style font | Exact family and small-size legibility |
-| Icon pack | One coherent publicly licensed pixel family | Exact pack and coverage for all applications |
-| Accent values | Blue, green, purple, orange, and pink | Exact tokens and contrast across wallpapers |
-| Technology tags | Allowed if visually useful | Density and wrapping inside resized project windows |
-| Reactive About heading | Heading or short phrase only | Performance, pointer behavior, and reduced-motion alternative |
-| Spotify design | Server adapter in v1.1 | Revisit interface and data presentation when implementation starts |
+| Item                   | Approved direction                          | What remains to validate                                                    |
+| ---------------------- | ------------------------------------------- | --------------------------------------------------------------------------- |
+| Responsive thresholds  | Four capability-based modes                 | Exact width/height and pointer thresholds on target devices                 |
+| Default window size    | Shared percentage-based geometry            | Exact proportions and cascade offsets in prototypes                         |
+| `react-rnd`            | Preferred interaction base behind wrapper   | Touch, bounds, mode transitions, performance, and controlled-state behavior |
+| Motion                 | Add after stable behavior                   | Exact duration/easing and whether every planned transition earns its cost   |
+| Serif font             | Open-source Times-like local font           | Exact family after visual and readability comparison                        |
+| Pixel font             | Readable local pixel-style font             | Exact family and small-size legibility                                      |
+| Icon pack              | One coherent publicly licensed pixel family | Exact pack and coverage for all applications                                |
+| Accent values          | Blue, green, purple, orange, and pink       | Exact tokens and contrast across wallpapers                                 |
+| Technology tags        | Allowed if visually useful                  | Density and wrapping inside resized project windows                         |
+| Reactive About heading | Heading or short phrase only                | Performance, pointer behavior, and reduced-motion alternative               |
+| Spotify design         | Server adapter in v1.1                      | Revisit interface and data presentation when implementation starts          |
 
 ## 23. Instructions for future AI collaborators
 
@@ -1189,51 +1189,51 @@ This table describes planned implementation assistance. Ishpreet writes code, di
 
 ## Appendix A. Window transition reference
 
-| Current state | Command | Result |
-| --- | --- | --- |
-| Closed | Open | Create one instance, append taskbar, initialize target-mode geometry, focus |
-| Open and visible | Activate desktop icon | Focus existing instance; no reset or duplicate |
-| Open and behind | Click window/control | Raise and activate the clicked control in one action |
-| Open and visible | Minimize | Hide, preserve component, retain taskbar position |
-| Minimized | Activate taskbar | Restore and focus |
-| Normal | Maximize | Remember normal geometry and fill usable desktop |
-| Maximized | Restore | Return to valid remembered normal geometry |
-| Any open | Close | Unmount, remove from orders, destroy transient state |
-| Any mix | Show Desktop | Minimize every open application and route to root |
-| Mobile visible A | Activate open B | Hide A, show/focus B, preserve both |
-| Any | Viewport mode change | Select/recalculate target-mode geometry without overwriting other modes |
-| Any | Refresh | Clear session; rebuild from current route; preserve preferences/onboarding |
+| Current state    | Command               | Result                                                                      |
+| ---------------- | --------------------- | --------------------------------------------------------------------------- |
+| Closed           | Open                  | Create one instance, append taskbar, initialize target-mode geometry, focus |
+| Open and visible | Activate desktop icon | Focus existing instance; no reset or duplicate                              |
+| Open and behind  | Click window/control  | Raise and activate the clicked control in one action                        |
+| Open and visible | Minimize              | Hide, preserve component, retain taskbar position                           |
+| Minimized        | Activate taskbar      | Restore and focus                                                           |
+| Normal           | Maximize              | Remember normal geometry and fill usable desktop                            |
+| Maximized        | Restore               | Return to valid remembered normal geometry                                  |
+| Any open         | Close                 | Unmount, remove from orders, destroy transient state                        |
+| Any mix          | Show Desktop          | Minimize every open application and route to root                           |
+| Mobile visible A | Activate open B       | Hide A, show/focus B, preserve both                                         |
+| Any              | Viewport mode change  | Select/recalculate target-mode geometry without overwriting other modes     |
+| Any              | Refresh               | Clear session; rebuild from current route; preserve preferences/onboarding  |
 
 ## Appendix B. Notion build order
 
-| Order | Phase | Task |
-| ---: | ---: | --- |
-| 1 | 0 | Foundation: repository architecture, documentation, and CI |
-| 2 | 1 | Foundation: application registry and content contracts |
-| 3 | 1 | Content: final portfolio copy and licensed assets |
-| 4 | 2 | Core: window-state reducer and session rules |
-| 5 | 2 | Core: geometry, cascade, bounds, and mode transitions |
-| 6 | 3 | Shell: responsive modes and client initialization |
-| 7 | 3 | Shell: providers, preferences, and persistence |
-| 8 | 3 | Shell: desktop, icon grid, and taskbar |
-| 9 | 4 | Routing: application routes, browser history, and direct-link entry |
-| 10 | 4 | Onboarding: first-visit boot sequence |
-| 11 | 4 | Onboarding: welcome terminal window |
-| 12 | 5 | Windows: `WindowFrame` and interaction adapter |
-| 13 | 5 | Test: window manager and responsive interactions |
-| 14 | 6 | Design: visual system and motion |
-| 15 | 7 | App: About |
-| 16 | 7 | App: Projects |
-| 17 | 7 | App: Experience |
-| 18 | 7 | App: Settings and Privacy |
-| 19 | 8 | Integration: Notion watchlist |
-| 20 | 8 | Integration: protected recommendation submission |
-| 21 | 9 | Shipping: SEO, recovery, sharing, and analytics |
-| 22 | 9 | Shipping: licensing, privacy, and security headers |
-| 23 | 10 | Release: cross-device QA and production deployment |
-| 101 | v1.1 | Spotify music widget |
-| 102 | v1.1 | Toronto weather widget |
-| 103 | v1.1 | Terminal Easter eggs |
+| Order | Phase | Task                                                                |
+| ----: | ----: | ------------------------------------------------------------------- |
+|     1 |     0 | Foundation: repository architecture, documentation, and CI          |
+|     2 |     1 | Foundation: application registry and content contracts              |
+|     3 |     1 | Content: final portfolio copy and licensed assets                   |
+|     4 |     2 | Core: window-state reducer and session rules                        |
+|     5 |     2 | Core: geometry, cascade, bounds, and mode transitions               |
+|     6 |     3 | Shell: responsive modes and client initialization                   |
+|     7 |     3 | Shell: providers, preferences, and persistence                      |
+|     8 |     3 | Shell: desktop, icon grid, and taskbar                              |
+|     9 |     4 | Routing: application routes, browser history, and direct-link entry |
+|    10 |     4 | Onboarding: first-visit boot sequence                               |
+|    11 |     4 | Onboarding: welcome terminal window                                 |
+|    12 |     5 | Windows: `WindowFrame` and interaction adapter                      |
+|    13 |     5 | Test: window manager and responsive interactions                    |
+|    14 |     6 | Design: visual system and motion                                    |
+|    15 |     7 | App: About                                                          |
+|    16 |     7 | App: Projects                                                       |
+|    17 |     7 | App: Experience                                                     |
+|    18 |     7 | App: Settings and Privacy                                           |
+|    19 |     8 | Integration: Notion watchlist                                       |
+|    20 |     8 | Integration: protected recommendation submission                    |
+|    21 |     9 | Shipping: SEO, recovery, sharing, and analytics                     |
+|    22 |     9 | Shipping: licensing, privacy, and security headers                  |
+|    23 |    10 | Release: cross-device QA and production deployment                  |
+|   101 |  v1.1 | Spotify music widget                                                |
+|   102 |  v1.1 | Toronto weather widget                                              |
+|   103 |  v1.1 | Terminal Easter eggs                                                |
 
 ## Appendix C. Technical reference links
 
@@ -1255,18 +1255,18 @@ This table describes planned implementation assistance. Ishpreet writes code, di
 
 ## Appendix D. Glossary
 
-| Term | Definition |
-| --- | --- |
-| Usable desktop | Viewport area remaining after reserving the IshpreetOS taskbar and any required safe areas |
-| `AppId` | Stable registry identifier for one application type |
-| Desktop session | Transient open-window, taskbar, stack, and geometry state that resets on refresh |
-| Preference | Per-browser local setting that survives refresh and return visits |
-| Geometry | A window's position and, where applicable, size within a specific responsive mode |
-| Focus | The application that receives interaction and appears at the top of the stack |
-| Meaningful opening | A route-worthy application navigation, unlike a simple z-order focus change |
-| Direct entry | A first page load on an application route instead of the root desktop |
+| Term                         | Definition                                                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Usable desktop               | Viewport area remaining after reserving the IshpreetOS taskbar and any required safe areas                   |
+| `AppId`                      | Stable registry identifier for one application type                                                          |
+| Desktop session              | Transient open-window, taskbar, stack, and geometry state that resets on refresh                             |
+| Preference                   | Per-browser local setting that survives refresh and return visits                                            |
+| Geometry                     | A window's position and, where applicable, size within a specific responsive mode                            |
+| Focus                        | The application that receives interaction and appears at the top of the stack                                |
+| Meaningful opening           | A route-worthy application navigation, unlike a simple z-order focus change                                  |
+| Direct entry                 | A first page load on an application route instead of the root desktop                                        |
 | Capability-first integration | Internal service interface organized around a need such as watchlist or recommendations, not around a vendor |
-| Phase gate | Tests, documentation, manual checks, and defect threshold required before dependent work begins |
+| Phase gate                   | Tests, documentation, manual checks, and defect threshold required before dependent work begins              |
 
 ---
 
